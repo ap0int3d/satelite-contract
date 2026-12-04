@@ -9,6 +9,16 @@
  */
 export const MODULE_SERVICE_AUDIENCE = 'satelite:module'; // core -> module (`/internal/*`)
 export const CORE_SERVICE_AUDIENCE = 'satelite:core'; // module -> core (`/core/*`)
+/**
+ * The module's certificate token (contract 2.2, §3.6, §4.1): module -> core, accepted on
+ * `POST /core/module-certificate` alone. It states the SHA-256 of the CSR it was made for (`csr_sha256`).
+ */
+export const MODULE_CERTIFICATE_AUDIENCE = 'satelite:core:module-certificate';
+/**
+ * The core's proof (contract 2.2, §3.6, §4.1): core -> module, the answer to the module's own certificate
+ * request alone, never accepted on `/internal/*`. Its claims are `ModuleCertificateProofClaims`.
+ */
+export const MODULE_CERTIFICATE_PROOF_AUDIENCE = 'satelite:module:certificate-proof';
 
 // --- Module -> core -------------------------------------------------------------
 
@@ -87,6 +97,48 @@ export interface DatabaseConnectionResponse {
    * connects as before, without encryption.
    */
   tls?: DatabaseTls;
+}
+
+/**
+ * Whether the core encrypts its traffic with the modules (contract 2.2, §3.6). `tls`: the module serves only
+ * over TLS, with the certificate the core gave it. `disable`: plain HTTP, as before contract 2.2.
+ */
+export type ModuleTlsMode = 'tls' | 'disable';
+
+/** `POST /core/module-certificate` (§3.6, contract 2.2), with a certificate token. */
+export interface ModuleCertificateRequest {
+  /** A PKCS#10 certificate signing request, in PEM form, for a key the module made and keeps in memory. */
+  csr: string;
+}
+
+/**
+ * The answer to `POST /core/module-certificate` (§3.6). The module verifies `proof` before it uses anything
+ * else in the answer, `mode` included.
+ */
+export type ModuleCertificateResponse =
+  | {
+      mode: 'tls';
+      /** PEM, signed by the authority `ca`, naming the host of the address registered for the module. */
+      certificate: string;
+      /** PEM: the authority's certificate. Public, not a secret. */
+      ca: string;
+      /** ISO 8601. */
+      not_after: string;
+      /** ISO 8601: when the module should start renewing. */
+      renew_after: string;
+      proof: string;
+    }
+  | { mode: 'disable'; proof: string };
+
+/** What the core's proof states (§3.6): every value is checked against the answer it came with. */
+export interface ModuleCertificateProofClaims {
+  mode: ModuleTlsMode;
+  /** SHA-256, hexadecimal, of the `csr` field exactly as the module sent it. */
+  csr_sha256: string;
+  /** SHA-256, hexadecimal, of `certificate` exactly as sent. Present when `mode` is `tls`. */
+  certificate_sha256?: string;
+  /** SHA-256, hexadecimal, of `ca` exactly as sent. Present when `mode` is `tls`. */
+  ca_sha256?: string;
 }
 
 /** `POST /core/audit` (§7): omit `user_token` for actions performed by a scheduled task. */
