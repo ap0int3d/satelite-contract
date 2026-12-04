@@ -87,7 +87,7 @@ export interface ModuleManifest {
   declared_permissions: DeclaredPermission[];
   scope_types?: ScopeType[];
   /**
-   * Entity types this module exposes to cross-module search (contract §4.5), and the permission
+   * Entity types this module exposes to cross-module search (contract §3.7), and the permission
    * each requires. Absent or empty: the module does not answer `GET /api/modules/<code>/search`.
    */
   search_capabilities?: SearchCapability[];
