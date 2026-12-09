@@ -31,5 +31,14 @@ export type ModuleRootProps = ShellContext;
  */
 export type ModuleTranslations = Record<string, Record<string, string>>;
 
-/** Lifecycle status of a change, displayed by the shell's `<StatusBadge>`. */
-export type DraftStatus = 'draft' | 'applied' | 'drift_detected' | 'undetermined';
+/**
+ * Lifecycle status of a change, displayed by the shell's `<StatusBadge>`. `pending_approval` and
+ * `approved` come with the approval workflow (contract 2.4, §4.8).
+ */
+export type DraftStatus =
+  | 'draft'
+  | 'pending_approval'
+  | 'approved'
+  | 'applied'
+  | 'drift_detected'
+  | 'undetermined';

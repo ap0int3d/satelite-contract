@@ -62,6 +62,22 @@ export interface SearchCapability {
   permission: string;
 }
 
+/**
+ * An action an administrator may put under the approval workflow (contract 2.4, §4.8). The three
+ * permissions are `${resource_type}:${action}` pairs from this module's own `declared_permissions`.
+ */
+export interface ApprovableAction {
+  /** Stable name of the action, e.g. `zone_apply`: approval rules and requests refer to it. */
+  code: string;
+  label_key: string;
+  /** Performs the action, e.g. `zone:apply`. */
+  apply_permission: string;
+  /** Approves or rejects a request for it, e.g. `zone:approve`. */
+  approve_permission: string;
+  /** Applies without approval, e.g. `zone:apply_without_approval`. */
+  bypass_permission: string;
+}
+
 export interface ScheduledTaskDeclaration {
   code: string;
   label_key: string;
@@ -91,6 +107,11 @@ export interface ModuleManifest {
    * each requires. Absent or empty: the module does not answer `GET /api/modules/<code>/search`.
    */
   search_capabilities?: SearchCapability[];
+  /**
+   * Actions an administrator may put under the approval workflow (contract 2.4, §4.8). Absent or
+   * empty: the module takes no part in the workflow.
+   */
+  approvable_actions?: ApprovableAction[];
   required_connection_types?: RequiredConnectionType[];
   scheduled_tasks?: ScheduledTaskDeclaration[];
   /**

@@ -17,7 +17,7 @@ declare module '@satelite/shell-ui' {
     style?: import('react').CSSProperties;
   }
 
-  /** Draft / applied / drift detected / undetermined, drawn and translated by the shell. */
+  /** Draft / pending approval / approved / applied / drift detected / undetermined, drawn and translated by the shell. */
   export function StatusBadge(props: StatusBadgeProps): import('react').ReactElement;
 
   /** One side of a diff: a column heading, and what to say when that side holds nothing. */

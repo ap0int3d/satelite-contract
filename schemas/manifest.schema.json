@@ -90,6 +90,21 @@
         }
       }
     },
+    "approvable_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "label_key", "apply_permission", "approve_permission", "bypass_permission"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "label_key": { "type": "string" },
+          "apply_permission": { "type": "string", "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$" },
+          "approve_permission": { "type": "string", "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$" },
+          "bypass_permission": { "type": "string", "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$" }
+        }
+      }
+    },
     "required_connection_types": {
       "type": "array",
       "items": {
