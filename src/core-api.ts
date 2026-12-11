@@ -197,11 +197,31 @@ export interface ApprovalSummary {
   rows: { id: string; label: string; values: Array<{ lines: string[]; note?: string } | null> }[];
 }
 
+/** `POST /core/approvals/preview`: what submitting would lead to, for the module to warn before the person confirms. */
+export interface ApprovalPreviewRequest {
+  action: string;
+  entity: string;
+  /** The people who wrote the change, if known: they are left out of the approvers, as they would be on submission. */
+  author_ids?: string[];
+  user_token: string;
+}
+
+export interface ApprovalPreviewResponse {
+  /** Whether a rule covers the resource: a submission is refused otherwise. */
+  covered: boolean;
+  /** How many people could approve it, the person and the authors of the drafts left out. 0: it could never be decided. */
+  approvers: number;
+  /** How many of those have an e-mail address. 0: nobody would be told of it by e-mail. */
+  approvers_with_email: number;
+}
+
 /** `POST /core/approvals/requests`: submit drafts for approval. */
 export interface ApprovalSubmitRequest {
   action: string;
   /** Named as in `parameters.entity` of the module's audit entries (§7). */
   entity: string;
+  /** The resource as people know it (a zone's name, say): shown, never compared. */
+  entity_label: string;
   summary: ApprovalSummary;
   /** A path inside the module's own screens (`/<code>/…`), as for notifications. */
   link: string;
@@ -270,6 +290,8 @@ export interface ApprovalOutcomeRequest {
 export interface ApprovalBypassRequest {
   action: string;
   entity: string;
+  /** The resource as people know it: shown, never compared. */
+  entity_label: string;
   /** Required. */
   reason: string;
   summary: ApprovalSummary;

@@ -88,4 +88,30 @@ declare module '@satelite/shell-ui' {
    * a module never builds its own surface, and may embed a filtered one where it helps.
    */
   export function Notifications(props: NotificationsProps): import('react').ReactElement;
+
+  export interface UserNameProps {
+    /** A person's `user_id` (§4.2). */
+    id: string;
+  }
+
+  /**
+   * A person's current name, resolved by the core from their opaque id *(from contract 2.4)*. Use it wherever a
+   * person is named - the author of a draft, say - rather than storing a name. A person the reader may not be told
+   * of is shown as a neutral placeholder.
+   */
+  export function UserName(props: UserNameProps): import('react').ReactElement;
+
+  export interface ApprovalStatusProps {
+    /** The id the core gave the request when it was submitted (§4.8). */
+    requestId: string;
+    /** Change it to reload the request, e.g. after the module submitted or applied. */
+    refreshKey?: string | number;
+  }
+
+  /**
+   * The state of an approval request *(from contract 2.4)*: its decision and reason, the expiry date once approved,
+   * and what the reader may do - withdraw their own request, or open it to decide. It never applies: applying stays
+   * the module's own action (§4.8).
+   */
+  export function ApprovalStatus(props: ApprovalStatusProps): import('react').ReactElement;
 }
