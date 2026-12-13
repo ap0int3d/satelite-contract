@@ -328,6 +328,11 @@ export interface ScopeValuesResponse {
     has_children?: boolean;
     /** Secondary text shown alongside the label, de-emphasised — e.g. the connection a DNS zone is reached through. */
     sublabel?: string;
+    /**
+     * *(from 2.5)* A translation key in the module's namespace, for a value that is a fixed choice of the module
+     * rather than user data (e.g. "their own requests"). Shown translated, `label` being the fallback.
+     */
+    label_key?: string;
   }[];
   truncated: boolean;
 }
@@ -347,6 +352,12 @@ export type GrantScope = { type: string; [key: string]: unknown };
 export interface EntityAccessRequest {
   entities: string[];
   scopes: GrantScope[];
+  /**
+   * *(from 2.5)* The person the question is about (§4.2), for a scope whose meaning depends on the person — "their
+   * own requests", say. Absent when it concerns no one in particular (an approval rule), or from an older core: such
+   * a scope then makes nothing visible.
+   */
+  user_id?: string;
 }
 
 export interface EntityAccessResponse {
