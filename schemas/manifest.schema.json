@@ -73,7 +73,19 @@
           "type": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
           "label_key": { "type": "string" },
           "value_shape": { "type": "string", "enum": ["id_list", "string_value"] },
-          "selector": { "type": "string", "enum": ["flat_list", "tree", "free_text"] }
+          "selector": { "type": "string", "enum": ["flat_list", "tree", "free_text", "item_choice"] },
+          "choices": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["value", "label_key"],
+              "properties": {
+                "value": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                "label_key": { "type": "string" }
+              }
+            }
+          }
         }
       }
     },

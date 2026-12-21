@@ -15,7 +15,17 @@ export interface ScopeType {
   type: string;
   label_key: string;
   value_shape: 'id_list' | 'string_value';
-  selector: 'flat_list' | 'tree' | 'free_text';
+  /** `item_choice` *(from 2.8)*: one row per served value, each with a level among `choices` (contract §4.3). */
+  selector: 'flat_list' | 'tree' | 'free_text' | 'item_choice';
+  /** *(from 2.8)* The levels of an `item_choice` scope, in the order shown; required for it and only for it. */
+  choices?: ScopeChoice[];
+}
+
+/** A level an administrator may give to an item of an `item_choice` scope (contract §4.3). */
+export interface ScopeChoice {
+  /** Never contains a colon: a stored value reads `<choice>:<item value>`. */
+  value: string;
+  label_key: string;
 }
 
 export interface CredentialField {

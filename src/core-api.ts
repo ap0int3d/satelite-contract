@@ -372,6 +372,11 @@ export interface ScopeValuesResponse {
      * rather than user data (e.g. "their own requests"). Shown translated, `label` being the fallback.
      */
     label_key?: string;
+    /**
+     * *(from 2.8, `item_choice` scopes)* A value the module still understands but no longer offers: shown only on a
+     * grant that holds it, removable, never added (§4.4).
+     */
+    retired?: boolean;
   }[];
   truncated: boolean;
 }
