@@ -14,8 +14,10 @@ This repository mirrors `packages/contract` from the main `satelite` monorepo, w
 
 ## Build
 
+`npm ci` installs exactly the versions in `package-lock.json` and never rewrites that file, so a later `git pull` is not blocked by a local change to it.
+
 ```
-npm install
+npm ci
 npm run build
 ```
 
