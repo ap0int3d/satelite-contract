@@ -309,6 +309,45 @@ export interface NotificationRequest {
   target?: string;
   parameters?: Record<string, unknown>;
   link?: string;
+  /** *(from 2.7)* An e-mail copy of the notification to one person (§7.1). */
+  email?: NotificationEmail;
+}
+
+/** One language's version of the e-mail copy of a notification: plain text, the subject on one line. */
+export interface NotificationEmailMessage {
+  /** At most 200 characters, no line break. The core prefixes it with the product's name. */
+  subject: string;
+  /** At most 4,000 characters. The core appends the link to the screen concerned. */
+  text: string;
+}
+
+/**
+ * *(from 2.7)* E-mail copies of a notification (§7.1): to one person, to addresses the module's users typed, or both
+ * — at least one. Sent only when the notification opens; whether anything left is never told to the module.
+ */
+export interface NotificationEmail {
+  /**
+   * The person's opaque id, as the module received it (§4.2). Sent to only if the person is active, has an address
+   * and would see the notification. Goes with `messages`.
+   */
+  recipient_user_id?: string;
+  /** Keyed by language code (`en`, `fr`…). `en` is required; the core picks the recipient's language, else `en`. */
+  messages?: { en: NotificationEmailMessage } & Record<string, NotificationEmailMessage>;
+  /**
+   * At most 10 addresses typed by the module's users. Sent to only if their domain is one of the instance's allowed
+   * domains (`GET /core/email/allowed-domains`). Goes with `address_message`.
+   */
+  addresses?: string[];
+  /** English only — the core does not know a stranger's language — and no technical detail. */
+  address_message?: NotificationEmailMessage;
+}
+
+/**
+ * *(from 2.7)* `GET /core/email/allowed-domains` (§7.1): the domains a free address may lie in, compared without regard
+ * to case, a subdomain allowed only if listed itself. Empty: no free address receives anything.
+ */
+export interface AllowedDomainsResponse {
+  domains: string[];
 }
 
 /** `POST /core/notifications/resolve` (§7.1): the problem is gone; its return will be reported afresh. */
