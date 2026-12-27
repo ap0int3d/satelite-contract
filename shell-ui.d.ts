@@ -101,6 +101,31 @@ declare module '@satelite/shell-ui' {
    */
   export function UserName(props: UserNameProps): import('react').ReactElement;
 
+  export interface TeamNameProps {
+    /** A team's id (§4.2). */
+    id: string;
+  }
+
+  /**
+   * A team's current name *(from contract 2.9)*, from its id. A deleted team is shown as a neutral placeholder. Use
+   * it rather than storing a name.
+   */
+  export function TeamName(props: TeamNameProps): import('react').ReactElement;
+
+  export interface TeamPickerProps {
+    /** The ids of the chosen teams. */
+    value: string[];
+    onChange(value: string[]): void;
+    label?: string;
+    description?: string;
+    disabled?: boolean;
+    /** At most this many teams. */
+    max?: number;
+  }
+
+  /** Chooses teams by name among all those of the instance *(from contract 2.9)*. */
+  export function TeamPicker(props: TeamPickerProps): import('react').ReactElement;
+
   export interface ApprovalStatusProps {
     /** The id the core gave the request when it was submitted (§4.8). */
     requestId: string;

@@ -53,6 +53,11 @@ export interface PermissionCheckResponse {
    * and never learns more about the person. Absent from an older core.
    */
   user_id?: string;
+  /**
+   * *(from 2.9)* The teams that person belongs to (specification §5.18), granted or not: opaque and stable, empty when
+   * none. They widen what a module counts as the person's own, and grant nothing. Absent from an older core.
+   */
+  team_ids?: string[];
 }
 
 /**
@@ -340,6 +345,13 @@ export interface NotificationEmail {
   addresses?: string[];
   /** English only — the core does not know a stranger's language — and no technical detail. */
   address_message?: NotificationEmailMessage;
+  /**
+   * *(from 2.9)* At most 10 teams (specification §5.18): each is written to at its own address, or else its members
+   * who would see the notification. Goes with `team_messages`.
+   */
+  team_ids?: string[];
+  /** Same shape and limits as `messages`. */
+  team_messages?: { en: NotificationEmailMessage } & Record<string, NotificationEmailMessage>;
 }
 
 /**
@@ -402,6 +414,8 @@ export interface EntityAccessRequest {
    * a scope then makes nothing visible.
    */
   user_id?: string;
+  /** *(from 2.9)* That person's teams, to be judged the same way. Given whenever `user_id` is. */
+  team_ids?: string[];
 }
 
 export interface EntityAccessResponse {
