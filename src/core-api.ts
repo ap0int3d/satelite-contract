@@ -58,6 +58,11 @@ export interface PermissionCheckResponse {
    * none. They widen what a module counts as the person's own, and grant nothing. Absent from an older core.
    */
   team_ids?: string[];
+  /**
+   * *(from 2.10)* The teams that person may give a resource to (specification §5.18), granted or not. A module offering
+   * sharing refuses to add any other; one already on a resource is kept. Absent from an older core: no restriction.
+   */
+  designatable_team_ids?: string[];
 }
 
 /**

@@ -123,7 +123,10 @@ declare module '@satelite/shell-ui' {
     max?: number;
   }
 
-  /** Chooses teams by name among all those of the instance *(from contract 2.9)*. */
+  /**
+   * Chooses teams by name *(from contract 2.9)*, among those the person may designate *(from 2.10)*. A team already in
+   * `value` stays shown and can be removed, designatable or not.
+   */
   export function TeamPicker(props: TeamPickerProps): import('react').ReactElement;
 
   export interface ApprovalStatusProps {
